@@ -1,4 +1,5 @@
 "use client"
+import { useParams } from "next/navigation"
 import { useState } from "react"
 import { useVessel } from "../../../../hooks/useVessel"
 import { VesselSidebar } from "../../../../components/VesselSidebar"
@@ -37,8 +38,9 @@ function voltageDrop(kw: number, pf: number, lengthM: number, voltV = 440, sqmm 
 
 const CATEGORIES = ["Propulsion","Deck","Cargo","Safety","Navigation","Accommodation","Manufacturer","Other"]
 
-export default function LoadsPage({ params }: { params: { imo: string } }) {
-  const { imo } = params
+export default function LoadsPage() {
+  // Next 15+: route params read with useParams (props.params is now a Promise)
+  const { imo } = useParams<{ imo: string }>()
   const { data, loading, updateSwitchboard, addSwitchboard, deleteSwitchboard } = useVessel(imo)
   const [expandedSB, setExpandedSB] = useState<Record<string, boolean>>({})
   const [rawInputs, setRawInputs] = useState<Record<string, string>>({})
@@ -81,7 +83,7 @@ export default function LoadsPage({ params }: { params: { imo: string } }) {
     updateSwitchboard({ ...sb, loads: sb.loads.filter((_, i) => i !== li) })
   }
   function createSwitchboard() {
-    if (!newSBName.trim()) return
+    if (!newSBName.trim() || !data) return
     addSwitchboard({ id: uuid(), name: newSBName.trim(), voltage: data.vessel.voltageSystem === "6.6kV" ? 6600 : 440, loads: [] })
     setNewSBName(""); setAddingSB(false)
   }

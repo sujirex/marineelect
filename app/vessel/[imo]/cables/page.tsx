@@ -1,4 +1,5 @@
 "use client"
+import { useParams } from "next/navigation"
 import { useState } from "react"
 import { useVessel } from "../../../../hooks/useVessel"
 import { VesselSidebar } from "../../../../components/VesselSidebar"
@@ -24,8 +25,9 @@ function utilisation(cable: CableType) {
   return Math.round((cable.currentActual / cable.currentRating) * 100)
 }
 
-export default function CablesPage({ params }: { params: { imo: string } }) {
-  const { imo } = params
+export default function CablesPage() {
+  // Next 15+: route params read with useParams (props.params is now a Promise)
+  const { imo } = useParams<{ imo: string }>()
   const { data, loading, addCable, updateCable, deleteCable } = useVessel(imo)
   const [showAdd, setShowAdd] = useState(false)
   const [editId, setEditId] = useState<string | null>(null)
@@ -135,7 +137,7 @@ export default function CablesPage({ params }: { params: { imo: string } }) {
               </div>
               <div>
                 <label style={{ display: "block", fontSize: 11, color: "var(--text-muted)", marginBottom: 4 }}>Fault Condition</label>
-                <select className="input select" value={form.faultCondition || "Normal"} onChange={e => setForm(p => ({ ...p, faultCondition: e.target.value }))}>
+                <select className="input select" value={form.faultCondition || "Normal"} onChange={e => setForm(p => ({ ...p, faultCondition: e.target.value as CableType["faultCondition"] }))}>
                   {FAULT_CONDITIONS.map(f => <option key={f}>{f}</option>)}
                 </select>
               </div>

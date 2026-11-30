@@ -7,3 +7,12 @@
 .dev.vars.*
 *.pem
 *.key
+
+# Next.js generated types
+next-env.d.ts
+
+# Dependencies and build output
+node_modules/
+.next/
+out/
+*.tsbuildinfo

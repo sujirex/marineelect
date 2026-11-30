@@ -1,4 +1,5 @@
 "use client"
+import { useParams } from "next/navigation"
 import React from "react"
 import { useVessel } from "../../../../hooks/useVessel"
 import { VesselSidebar } from "../../../../components/VesselSidebar"
@@ -24,8 +25,9 @@ function TrendIcon({ dir }: { dir: "up"|"down"|"stable" }) {
 
 const tooltipStyle = { contentStyle: { borderRadius: 10, fontSize: 12 } }
 
-export default function TrendsPage({ params }: { params: { imo: string } }) {
-  const { imo } = params
+export default function TrendsPage() {
+  // Next 15+: route params read with useParams (props.params is now a Promise)
+  const { imo } = useParams<{ imo: string }>()
   const C = useBrandColors()
   const { data, loading } = useVessel(imo)
 
@@ -85,7 +87,7 @@ export default function TrendsPage({ params }: { params: { imo: string } }) {
             <CartesianGrid strokeDasharray="3 3" />
             <XAxis dataKey="date" tick={{ fontSize: 10 }} tickFormatter={d => d.slice(5)} />
             <YAxis tick={{ fontSize: 10 }} domain={[0, 100]} unit="%" width={42} />
-            <Tooltip {...tooltipStyle} formatter={(v: number) => [`${v}%`, "Load Factor"]} />
+            <Tooltip {...tooltipStyle} formatter={(v) => [`${v}%`, "Load Factor"]} />
             <Line type="monotone" dataKey="generatorLoadPct" stroke={C.g3} strokeWidth={2} dot={false} name="Load %" />
           </LineChart>
         </ResponsiveContainer>

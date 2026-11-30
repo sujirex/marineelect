@@ -187,7 +187,7 @@ export default function FleetDashboard() {
               ].map(({ label, key, placeholder }) => (
                 <div key={key}>
                   <label style={{ display: "block", color: "var(--text-muted)", fontSize: 11, marginBottom: 5, fontWeight: 500 }}>{label}</label>
-                  <input className="input" placeholder={placeholder} value={(form as Record<string, unknown>)[key] as string}
+                  <input className="input" placeholder={placeholder} value={(form as unknown as Record<string, unknown>)[key] as string}
                     onChange={e => setForm(p => ({ ...p, [key]: e.target.value }))} />
                 </div>
               ))}

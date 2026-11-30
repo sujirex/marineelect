@@ -1,4 +1,5 @@
 "use client"
+import { useParams } from "next/navigation"
 import { useState } from "react"
 import { useVessel } from "../../../../hooks/useVessel"
 import { VesselSidebar } from "../../../../components/VesselSidebar"
@@ -71,7 +72,7 @@ function GenCard({ gen, onToggle, onUpdate, onDelete }: {
             ].map(({ label, key, type }) => (
               <div key={key}>
                 <label style={{ display: "block", fontSize: 11, color: "var(--text-muted)", marginBottom: 4 }}>{label}</label>
-                <input className="input" type={type} value={(form as Record<string, unknown>)[key] as string}
+                <input className="input" type={type} value={(form as unknown as Record<string, unknown>)[key] as string}
                   onChange={e => setForm(p => ({ ...p, [key]: type === "number" ? parseFloat(e.target.value) || 0 : e.target.value }))} />
               </div>
             ))}
@@ -106,8 +107,9 @@ function GenCard({ gen, onToggle, onUpdate, onDelete }: {
   )
 }
 
-export default function GeneratorsPage({ params }: { params: { imo: string } }) {
-  const { imo } = params
+export default function GeneratorsPage() {
+  // Next 15+: route params read with useParams (props.params is now a Promise)
+  const { imo } = useParams<{ imo: string }>()
   const { data, loading, updateGenerator, addGenerator, deleteGenerator } = useVessel(imo)
   const [adding, setAdding] = useState(false)
 

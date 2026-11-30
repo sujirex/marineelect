@@ -136,7 +136,7 @@ export default function FleetComparePage() {
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="name" tick={{ fontSize: 10 }} />
               <YAxis tick={{ fontSize: 10 }} domain={[0, 100]} unit="%" />
-              <Tooltip {...tooltipStyle} formatter={(v: number) => [`${v}%`, "Load %"]} />
+              <Tooltip {...tooltipStyle} formatter={(v) => [`${v}%`, "Load %"]} />
               {vessels.map((v, i) => <Bar key={i} dataKey="Load %" fill={COLORS[i % COLORS.length]} radius={[3,3,0,0]} />)}
               <Bar dataKey="Load %" fill={C.g3} radius={[3,3,0,0]} />
             </BarChart>

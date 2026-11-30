@@ -1,4 +1,5 @@
 "use client"
+import { useParams } from "next/navigation"
 import { useState } from "react"
 import { useVessel } from "../../../../hooks/useVessel"
 import { VesselSidebar } from "../../../../components/VesselSidebar"
@@ -24,8 +25,9 @@ function statusBadge(status: "overdue"|"soon"|"ok") {
   return <span className="badge badge-success"><CheckCircle size={10} style={{ marginRight: 3 }}/>On Schedule</span>
 }
 
-export default function MaintenancePage({ params }: { params: { imo: string } }) {
-  const { imo } = params
+export default function MaintenancePage() {
+  // Next 15+: route params read with useParams (props.params is now a Promise)
+  const { imo } = useParams<{ imo: string }>()
   const { data, loading, addMaintenance, updateMaintenance, deleteMaintenance } = useVessel(imo)
   const [showAdd, setShowAdd] = useState(false)
   const [editId, setEditId] = useState<string | null>(null)
@@ -126,7 +128,7 @@ export default function MaintenancePage({ params }: { params: { imo: string } })
               </div>
               <div>
                 <label style={{ display: "block", fontSize: 11, color: "var(--text-muted)", marginBottom: 4 }}>Category</label>
-                <select className="input select" value={form.category || "PMS"} onChange={e => setForm(p => ({ ...p, category: e.target.value }))}>
+                <select className="input select" value={form.category || "PMS"} onChange={e => setForm(p => ({ ...p, category: e.target.value as MaintenanceItem["category"] }))}>
                   {CATEGORIES.map(c => <option key={c}>{c}</option>)}
                 </select>
               </div>

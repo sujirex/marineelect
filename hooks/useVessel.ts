@@ -20,8 +20,8 @@ export function useVessel(imo: string) {
 
   const persist = useCallback((updated: VesselData) => {
     setData(updated)
-    saveVessel(imo, updated)
-  }, [imo])
+    saveVessel(updated)
+  }, [])
 
   const updateSwitchboard = useCallback((sb: Switchboard) => {
     if (!data) return
