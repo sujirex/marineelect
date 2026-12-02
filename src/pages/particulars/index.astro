@@ -1,0 +1,10 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Vessel & switchboards" description="Vessel particulars, electrical system, operating conditions, diversity, and the switchboards, section boards and transformers." pageKey="particulars">
+  <div id="app" aria-live="polite"></div>
+</AppShell>
+<script>
+  import { init } from '../../scripts/pages/particulars';
+  init();
+</script>

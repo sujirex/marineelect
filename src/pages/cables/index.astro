@@ -1,0 +1,10 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Cables" description="Cable schedule with IEC 60092-352 current rating, derating, voltage drop, short-circuit withstand and insulation records." pageKey="cables" wide>
+  <div id="app" aria-live="polite"></div>
+</AppShell>
+<script>
+  import { init } from '../../scripts/pages/cables';
+  init();
+</script>

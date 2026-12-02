@@ -1,0 +1,61 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+import { workflow } from '../../lib/draw/workflow';
+---
+<AppShell title="Guide & method" description="How to use MarineElect and every formula behind it, with references." pageKey="guide">
+  <div class="ph"><div><h1>Guide &amp; method</h1><p>How to use MarineElect, what each page calculates, and the formulas and limits behind it.</p></div></div>
+  <div class="card"><h2>Workflow</h2><Fragment set:html={workflow} /></div>
+  <div class="card prose">
+    <h2>Getting started</h2>
+    <ol>
+      <li>Pick a vessel from the selector at the top. The demo fleet has six ships of different types with complete systems, and the two vessels of the earlier version as v1 stored them.</li>
+      <li>To build your own, use <a href="/data/#add">Data &amp; backup › Add a vessel</a>, either empty or as a copy of the demo ship nearest your own.</li>
+      <li>Work through <a href="/particulars/">Vessel &amp; switchboards</a> (the board tree), <a href="/generators/">Generators</a>, <a href="/loads/">Load analysis</a> (consumers and their use) and <a href="/cables/">Cables</a>. Each page checks what it can as soon as data is there.</li>
+      <li>The <a href="/">Fleet overview</a> lists every finding with a link to where it is fixed. The <a href="/sld/">single-line diagram</a> is drawn from the same data.</li>
+    </ol>
+    <p>Data is stored in this browser only. Export a backup from <a href="/data/">Data &amp; backup</a>. Data from MarineElect v1 found in this browser is converted on first visit and left in place.</p>
+
+    <h2>Load analysis</h2>
+    <p>Each consumer line has a rated output P per unit, efficiency η, power factor and number of units installed. For every operating condition it has the units running n and a load factor k (fraction of rating drawn).</p>
+    <div class="formula">P<sub>in</sub> = P ÷ η &nbsp;·&nbsp; P<sub>cond</sub> = n × k × P<sub>in</sub> &nbsp;·&nbsp; Q = P<sub>cond</sub> × tan φ<br>Total = Σ continuous + d × Σ intermittent &nbsp;(d = diversity of the condition) &nbsp;·&nbsp; S = √(P² + Q²) &nbsp;·&nbsp; pf = P ÷ S</div>
+    <p>Standby units (fire-fighting pumps, spare drives) are listed but not counted. Transformer losses add 1.5 % of what passes through. The emergency condition counts only the emergency switchboard and the boards below it.</p>
+
+    <h2>Generators</h2>
+    <p>Available sets are put on line largest first, until both kW and kVA are at or under the loading target, with at least the minimum number of sets set for the condition (two for manoeuvring is common; DP class rules set more). Harbour sets run only in the harbour condition; the emergency generator only in the emergency condition.</p>
+    <div class="formula">Loading = P ÷ Σ P<sub>sets</sub> (and S ÷ Σ S<sub>sets</sub>) &nbsp;·&nbsp; N−1 capacity = Σ P<sub>available main sets</sub> − P<sub>largest set</sub></div>
+    <p><b>SOLAS II-1/41</b> requires that with any one generating set stopped the remaining sets supply the services for normal operational conditions of propulsion and safety; it applies to ships of 500 GT and above, so for smaller craft the check is shown for information. <b>Motor starting:</b> the largest motor that runs in a condition is started with the sets of the plan on line.</p>
+    <div class="formula">ΔU ≈ x′d · S<sub>start</sub> ÷ (S<sub>sets</sub> + x′d · S<sub>start</sub>) &nbsp;·&nbsp; S<sub>start</sub> = √3 · U · I<sub>n</sub> · m<br>m: direct on line 6.5 · star-delta 2.2 · soft starter 3 · frequency converter 1.1 &nbsp;·&nbsp; limit 15 % (IEC 60092-301 class practice)</div>
+
+    <h2>Cables</h2>
+    <p>The design current I<sub>b</sub> is the rated current of the consumer or generator a cable feeds, the rated current of a transformer, or the maximum demand of a sub-board over all conditions. The rating follows IEC 60092-352 (copper, 0.6/1 kV):</p>
+    <div class="formula">I<sub>z</sub> = I<sub>0</sub>(size) × f<sub>class</sub> × f<sub>cores</sub> × f<sub>ambient</sub> × f<sub>bunched</sub> × runs<br>I<sub>0</sub>: single-core, 90 °C conductor, 45 °C ambient &nbsp;·&nbsp; f<sub>cores</sub>: 2-core 0.85, 3/4-core 0.70 &nbsp;·&nbsp; f<sub>bunched</sub> 0.85 for more than six cables bunched<br>f<sub>ambient</sub>: IEC table for 90 °C cables (35 °C 1.10 … 60 °C 0.82 … 80 °C 0.47), otherwise √((T<sub>max</sub> − T<sub>a</sub>) ÷ (T<sub>max</sub> − 45)) &nbsp;·&nbsp; f<sub>class</sub> = √((T<sub>max</sub> − 45) ÷ 45)</div>
+    <table><tr><th>mm²</th><td>1.5</td><td>2.5</td><td>4</td><td>6</td><td>10</td><td>16</td><td>25</td><td>35</td><td>50</td><td>70</td><td>95</td><td>120</td><td>150</td><td>185</td><td>240</td><td>300</td></tr>
+      <tr><th>I<sub>0</sub> A</th><td>23</td><td>30</td><td>40</td><td>52</td><td>72</td><td>96</td><td>127</td><td>157</td><td>196</td><td>242</td><td>293</td><td>339</td><td>389</td><td>444</td><td>522</td><td>601</td></tr></table>
+    <div class="formula">ΔU = √3 · I<sub>b</sub> · L · (R cos φ + X sin φ) ÷ runs (three-phase; 2·I·L for single-phase) &nbsp;·&nbsp; R at the conductor's maximum temperature, R<sub>T</sub> = R<sub>20</sub>(1 + 0.00393 (T − 20))<br>Σ ΔU from the main switchboard ≤ 6 % (IEC 60092-352); transformers re-regulate, so the count restarts below one.</div>
+    <p>X is a typical 0.6/1 kV value (about 0.08 Ω/km at 50 Hz for 25–240 mm², scaled with frequency). Short-circuit withstand: I·√t ≤ k·S with k = 143 for copper 90 → 250 °C; for generator and board feeders t = 0.5 s (short-time delay for selectivity), for consumer feeders the breaker's let-through energy must stay under k²S². HV cables (IEC 60092-354) need the maker's current rating. Sizes are copper; aluminium is not used on board.</p>
+    <p><b>Insulation resistance</b> in service: at least 1 MΩ for low-voltage circuits; below 2 MΩ is flagged to watch. A steady fall over successive readings matters more than one value; compare at similar temperatures.</p>
+
+    <h2>Fault level</h2>
+    <div class="formula">I″k per set = I<sub>n</sub> ÷ x″d (E″ = 1 pu, X/R 15) &nbsp;·&nbsp; motors: 4 × Σ I<sub>n</sub> running (X/R 6; drives on frequency converters excluded)<br>Downstream: source impedance + cable R + jX, or transformer uk (X/R 6) with the motors on its secondary in parallel<br>ip = κ √2 I″k, κ = 1.02 + 0.98 e<sup>−3R/X</sup> &nbsp;·&nbsp; I″k ≤ Icu and ip ≤ Icm = n·Icu (IEC 60947-2: n 2.2 above 50 kA, 2.1 for 20–50, 2.0 for 10–20, 1.7 for 6–10)</div>
+    <p>This is a screening estimate in the spirit of IEC 61363-1 with the most sets that run in any condition. The switchboard maker's short-circuit study remains the reference for approval.</p>
+
+    <h2>Maintenance, alarms and log</h2>
+    <p>Maintenance items have an interval and a last-done date; the next due date follows. Demo items include the statutory ones every ship carries: weekly emergency generator start (SOLAS II-1/43), monthly emergency lighting and batteries, steering gear tests before departure and the three-monthly drill (SOLAS V/26), thermography, preferential-trip and insulation-monitor tests, and class surveys. The daily log is compared with the load analysis: logged demand far above the calculation means load factors or consumers are missing.</p>
+
+    <h2>Colours</h2>
+    <p>Consumer groups in charts use a fixed set of seven colours, assigned to the largest groups in order, with everything else as grey "Other". The set was checked for separation under the common colour-vision deficiencies in both light and dark themes; every chart also has a legend and the figures in a table, so no value depends on colour alone. Red, amber and green are kept for status only.</p>
+
+    <h2>References</h2>
+    <ul>
+      <li>IEC 60092-101 — Electrical installations in ships: definitions and general requirements</li>
+      <li>IEC 60092-301 — Equipment: generators and motors (voltage and frequency variations)</li>
+      <li>IEC 60092-352 — Selection, installation and operating conditions of cables (current ratings, 45 °C, correction factors, voltage drop)</li>
+      <li>IEC 60092-354 — Single- and three-core power cables with extruded solid insulation for rated voltages 6 kV up to 30 kV</li>
+      <li>IEC 61363-1 — Electrical installations of ships and mobile and fixed offshore units: procedures for calculating short-circuit currents in three-phase AC</li>
+      <li>IEC 60947-2 — Low-voltage switchgear: circuit-breakers (breaking and making capacity)</li>
+      <li>IEEE 43 — Recommended practice for testing insulation resistance of electric machinery</li>
+      <li>SOLAS Chapter II-1, Part D — Electrical installations (Regulations 40–45); Chapter V/26 — steering gear testing and drills</li>
+    </ul>
+    <p class="fine">MarineElect is an engineering aid. Class approval needs the shipyard's or designer's full electrical load analysis, short-circuit and discrimination studies and the makers' data.</p>
+  </div>
+</AppShell>

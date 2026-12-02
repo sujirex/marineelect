@@ -1,0 +1,10 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Maintenance & surveys" description="Planned maintenance, class and statutory items: overdue, due soon and later, with done-today recording." pageKey="maintenance">
+  <div id="app" aria-live="polite"></div>
+</AppShell>
+<script>
+  import { init } from '../../scripts/pages/maintenance';
+  init();
+</script>

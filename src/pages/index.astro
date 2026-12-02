@@ -1,0 +1,10 @@
+---
+import AppShell from '../layouts/AppShell.astro';
+---
+<AppShell title="Fleet overview" description="Fleet of vessels with their electrical status: generator capacity against demand in every operating condition, cable checks, overdue maintenance and open alarms." pageKey="fleet">
+  <div id="app" aria-live="polite"></div>
+</AppShell>
+<script>
+  import { init } from '../scripts/pages/fleet';
+  init();
+</script>

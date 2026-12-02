@@ -1,0 +1,10 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Alarms & faults" description="Alarm and fault log: acknowledge, resolve and record what was done." pageKey="faults">
+  <div id="app" aria-live="polite"></div>
+</AppShell>
+<script>
+  import { init } from '../../scripts/pages/faults';
+  init();
+</script>

@@ -1,0 +1,10 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Load analysis" description="Electrical load analysis by operating condition: continuous and intermittent loads, diversity, kW, kVAr, kVA and power factor." pageKey="loads" wide>
+  <div id="app" aria-live="polite"></div>
+</AppShell>
+<script>
+  import { init } from '../../scripts/pages/loads';
+  init();
+</script>

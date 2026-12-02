@@ -1,0 +1,10 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Calculators" description="Marine electrical calculators: motor current, cable size and voltage drop, motor-start dip, transformer and generator figures." pageKey="tools">
+  <div id="app" aria-live="polite"></div>
+</AppShell>
+<script>
+  import { init } from '../../scripts/pages/tools';
+  init();
+</script>

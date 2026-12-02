@@ -1,0 +1,16 @@
+/fleet                       /                301
+/fleet/                      /                301
+/vessel/:imo/loads           /loads/          301
+/vessel/:imo/loads/          /loads/          301
+/vessel/:imo/generators      /generators/     301
+/vessel/:imo/generators/     /generators/     301
+/vessel/:imo/cables          /cables/         301
+/vessel/:imo/cables/         /cables/         301
+/vessel/:imo/faults          /faults/         301
+/vessel/:imo/faults/         /faults/         301
+/vessel/:imo/maintenance     /maintenance/    301
+/vessel/:imo/maintenance/    /maintenance/    301
+/vessel/:imo/trends          /log/            301
+/vessel/:imo/trends/         /log/            301
+/vessel/:imo                 /particulars/    301
+/vessel/:imo/                /particulars/    301

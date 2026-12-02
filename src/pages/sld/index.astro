@@ -1,0 +1,10 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Single-line diagram" description="Single-line diagram drawn from the switchboard, generator, consumer and cable data, coloured by the selected operating condition." pageKey="sld" wide>
+  <div id="app" aria-live="polite"></div>
+</AppShell>
+<script>
+  import { init } from '../../scripts/pages/sld';
+  init();
+</script>

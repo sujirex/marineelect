@@ -1,0 +1,10 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Fault level" description="Prospective short-circuit current at every switchboard against breaker breaking and making capacity." pageKey="fault-level">
+  <div id="app" aria-live="polite"></div>
+</AppShell>
+<script>
+  import { init } from '../../scripts/pages/faultlevel';
+  init();
+</script>

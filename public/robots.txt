@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://marineelect.sujikumar.com/sitemap.xml

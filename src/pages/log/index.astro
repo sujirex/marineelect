@@ -1,0 +1,10 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Daily log & trends" description="Daily readings of load, sets on line, generator loading and power factor, with trends." pageKey="log">
+  <div id="app" aria-live="polite"></div>
+</AppShell>
+<script>
+  import { init } from '../../scripts/pages/log';
+  init();
+</script>

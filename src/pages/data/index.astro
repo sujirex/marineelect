@@ -1,0 +1,10 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Data & backup" description="Add vessels, import and export JSON or CSV, import MarineElect v1 data, reset the demo fleet." pageKey="data">
+  <div id="app" aria-live="polite"></div>
+</AppShell>
+<script>
+  import { init } from '../../scripts/pages/data';
+  init();
+</script>

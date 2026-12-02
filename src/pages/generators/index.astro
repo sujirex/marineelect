@@ -1,0 +1,10 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Generators" description="Generator sets, sets on line per condition, loading, N−1 capacity (SOLAS II-1/41), emergency generator and motor-start voltage dip." pageKey="generators">
+  <div id="app" aria-live="polite"></div>
+</AppShell>
+<script>
+  import { init } from '../../scripts/pages/generators';
+  init();
+</script>
